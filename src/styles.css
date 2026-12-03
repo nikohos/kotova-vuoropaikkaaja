@@ -1,0 +1,148 @@
+:root {
+  --bg: #f6f5f1;
+  --card: #ffffff;
+  --ink: #1f2420;
+  --muted: #6b716c;
+  --line: #e3e1da;
+  --accent: #1f6f5c;
+  --accent-soft: #e3f1ec;
+  --danger: #b3261e;
+  --danger-soft: #fbe9e7;
+  --warn: #9a6200;
+  --warn-soft: #fff4dc;
+  --info-soft: #e8eef8;
+  --perussiivous: #4f8fbf;
+  --ikkunanpesu: #3aa58a;
+  --suursiivous: #8a6cc2;
+  --muuttosiivous: #c07a3a;
+  --radius: 10px;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1, h2, h3 { margin: 0; line-height: 1.2; }
+h1 { font-size: 1.4rem; }
+h2 { font-size: 1.15rem; }
+h3 { font-size: 1rem; margin-bottom: 0.5rem; }
+small, .muted { color: var(--muted); }
+.muted { margin: 0.2rem 0; font-size: 0.85rem; }
+
+.app { max-width: 1400px; margin: 0 auto; padding: 1.25rem; display: grid; gap: 1rem; }
+
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.stats { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+.chip { padding: 0.3rem 0.7rem; border-radius: 999px; background: var(--card); border: 1px solid var(--line); font-size: 0.85rem; font-weight: 600; }
+.chip--danger { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+.chip--warn { background: var(--warn-soft); border-color: var(--warn); color: var(--warn); }
+
+/* Painikkeet */
+.btn { font: inherit; font-weight: 600; font-size: 0.9rem; padding: 0.45rem 0.9rem; border-radius: 8px; border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
+.btn:hover { filter: brightness(1.08); }
+.btn:focus-visible, .job:focus-visible { outline: 3px solid #f2b33d; outline-offset: 2px; }
+.btn--ghost { background: transparent; color: var(--accent); }
+.btn--danger { background: var(--danger); border-color: var(--danger); }
+.btn--link { background: none; border: none; color: var(--muted); text-decoration: underline; padding: 0.3rem 0; font-weight: 500; }
+.btn--xs { font-size: 0.75rem; padding: 0.15rem 0.45rem; margin-top: 0.25rem; }
+.row { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.6rem; }
+.confirm { display: flex; gap: 0.25rem; flex-wrap: wrap; }
+
+/* Huomiolaatikot */
+.callout { border-radius: var(--radius); padding: 0.75rem 1rem; border: 1px solid var(--line); }
+.callout p { margin: 0.25rem 0; }
+.callout--info { background: var(--info-soft); border-color: #b9c8e4; }
+.callout--danger { background: var(--danger-soft); border-color: #e9b2ac; }
+.callout--warn { background: var(--warn-soft); border-color: #e8cf98; margin-bottom: 1rem; }
+.banner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+
+/* Pääasettelu */
+.main { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 1rem; align-items: start; }
+@media (max-width: 1000px) { .main { grid-template-columns: 1fr; } }
+
+/* Aikajana */
+.timeline { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.75rem; overflow-x: auto; }
+.timeline__inner { min-width: 860px; }
+.tl-row { display: grid; grid-template-columns: 170px 1fr; border-bottom: 1px solid var(--line); min-height: 64px; }
+.tl-row--header { min-height: 24px !important; border-bottom: none; }
+.tl-name { padding: 0.4rem 0.5rem 0.4rem 0; display: flex; flex-direction: column; justify-content: center; font-size: 0.85rem; }
+.tl-name small { font-size: 0.75rem; }
+.tl-track { position: relative; background-image: linear-gradient(to right, var(--line) 1px, transparent 1px); background-size: calc(100% / 11) 100%; }
+.tl-row--header .tl-track { background: none; }
+.tl-hour { position: absolute; transform: translateX(-50%); font-size: 0.75rem; color: var(--muted); top: 2px; }
+.tl-off { position: absolute; top: 0; bottom: 0; background: repeating-linear-gradient(45deg, #efede7, #efede7 4px, #f7f6f2 4px, #f7f6f2 8px); }
+.tl-row--absent { background: #f1efe9; }
+.tl-row--absent .tl-name strong { text-decoration: line-through; color: var(--muted); }
+.tl-row--open.has-items { background: var(--danger-soft); }
+.tl-row--open .tl-name strong { color: var(--danger); }
+
+.job { position: absolute; border-radius: 6px; border: none; color: #fff; text-align: left; padding: 0.2rem 0.4rem; overflow: hidden; cursor: pointer; font: inherit; display: flex; flex-direction: column; justify-content: center; box-shadow: 0 1px 2px rgba(0,0,0,.15); }
+.job__name { font-weight: 600; font-size: 0.78rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.job__meta { font-size: 0.7rem; opacity: 0.9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.job__flag { position: absolute; top: 2px; right: 4px; font-size: 0.8rem; }
+.job--perussiivous { background: var(--perussiivous); }
+.job--ikkunanpesu { background: var(--ikkunanpesu); }
+.job--suursiivous { background: var(--suursiivous); }
+.job--muuttosiivous { background: var(--muuttosiivous); }
+.job--open { outline: 2px dashed var(--danger); outline-offset: -2px; }
+.job--call_customer { background: repeating-linear-gradient(45deg, #9a6200, #9a6200 6px, #a96d08 6px, #a96d08 12px); }
+.job--selected { box-shadow: 0 0 0 3px var(--ink); z-index: 2; }
+
+.legend { display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; font-size: 0.78rem; color: var(--muted); margin-top: 0.6rem; }
+.dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; margin-left: 0.4rem; }
+.dot--perussiivous { background: var(--perussiivous); }
+.dot--ikkunanpesu { background: var(--ikkunanpesu); }
+.dot--suursiivous { background: var(--suursiivous); }
+.dot--muuttosiivous { background: var(--muuttosiivous); }
+.legend__off { width: 18px; height: 10px; display: inline-block; margin-left: 0.4rem; background: repeating-linear-gradient(45deg, #e3e1da, #e3e1da 3px, #f7f6f2 3px, #f7f6f2 6px); }
+
+/* Sivupaneeli */
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem; position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow-y: auto; }
+.panel--empty { color: var(--muted); }
+.panel__head { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem; }
+.status { font-size: 0.75rem; font-weight: 600; padding: 0.15rem 0.5rem; border-radius: 999px; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
+.status--open { background: var(--danger-soft); color: var(--danger); }
+.status--call_customer { background: var(--warn-soft); color: var(--warn); }
+.status--rescheduled, .status--cancelled { background: #eee; color: var(--muted); }
+.facts { display: grid; grid-template-columns: 80px 1fr; gap: 0.2rem 0.5rem; margin: 0 0 1rem; font-size: 0.88rem; }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; }
+
+.candidates { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.6rem; }
+.cand { border: 1px solid var(--line); border-radius: 8px; padding: 0.6rem 0.7rem; }
+.cand--best { border-color: var(--accent); background: var(--accent-soft); }
+.cand__head { display: flex; align-items: center; gap: 0.4rem; }
+.cand__score { margin-left: auto; font-size: 0.8rem; color: var(--muted); }
+.badge { font-size: 0.7rem; font-weight: 700; background: var(--accent); color: #fff; border-radius: 999px; padding: 0.05rem 0.45rem; }
+.reasons { list-style: none; padding: 0; margin: 0.35rem 0 0.5rem; font-size: 0.82rem; }
+.reasons .warn { color: var(--warn); }
+.rejected { margin-top: 0.8rem; font-size: 0.82rem; }
+.rejected summary { cursor: pointer; color: var(--muted); }
+.rejected ul { padding-left: 1rem; }
+.rejected li { margin-bottom: 0.3rem; }
+
+/* Kokonaisehdotus */
+.plan { background: var(--card); border: 2px solid var(--accent); border-radius: var(--radius); padding: 1rem; overflow-x: auto; }
+.plan table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.plan th, .plan td { text-align: left; padding: 0.4rem 0.5rem; border-bottom: 1px solid var(--line); }
+.plan th { color: var(--muted); font-weight: 600; }
+.plan__none td { background: var(--warn-soft); }
+
+/* Ilmoitukset ja loki */
+.bottom { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+@media (max-width: 800px) { .bottom { grid-template-columns: 1fr; } }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem; }
+.count { background: var(--ink); color: #fff; border-radius: 999px; padding: 0 0.45rem; font-size: 0.75rem; vertical-align: middle; }
+.notices, .log { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; max-height: 320px; overflow-y: auto; }
+.notices li { border: 1px solid var(--line); border-radius: 8px; padding: 0.5rem 0.6rem; font-size: 0.85rem; }
+.notices li p { margin: 0.25rem 0 0 1.6rem; }
+.notices li.done { opacity: 0.5; }
+.notices label { display: flex; gap: 0.45rem; align-items: center; cursor: pointer; }
+.kind { font-size: 0.7rem; font-weight: 700; border-radius: 4px; padding: 0.05rem 0.35rem; background: var(--accent-soft); color: var(--accent); }
+.kind--asiakkaalle { background: var(--info-soft); color: #2d4f8a; }
+.kind--soitto { background: var(--warn-soft); color: var(--warn); }
+.log li { font-size: 0.83rem; }
+.log time { color: var(--muted); font-variant-numeric: tabular-nums; margin-right: 0.4rem; }
