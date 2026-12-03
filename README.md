@@ -1,3 +1,5 @@
+**Demo:** https://nikohos.github.io/kotova-vuoropaikkaaja/
+
 # Vuoropaikkaaja – siivousvuorojen minidemo
 
 Selaimessa toimiva demo siivousyrityksen päivittäiseen työnjohtoon. Demo keskittyy yhteen yleiseen ja kalliiseen poikkeukseen: **siivooja sairastuu aamulla, ja hänen kohteensa pitää jakaa nopeasti muille.**
